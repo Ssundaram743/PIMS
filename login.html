@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIMS ERP - Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+    }
+    
+    .login-container .card {
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .login-container h1 {
+      text-align: center;
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    
+    .login-container h2 {
+      text-align: center;
+      color: #666;
+      font-size: 20px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+    
+    #msg {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+    
+    #msg.error {
+      display: block;
+      background: #ffe5e5;
+      color: #d32f2f;
+      border-left: 4px solid #d32f2f;
+    }
+    
+    #msg.success {
+      display: block;
+      background: #e8f5e9;
+      color: #388e3c;
+      border-left: 4px solid #388e3c;
+    }
+  </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIMS ERP - Login</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;margin:0;font-family:Segoe UI;
+}
+
+.card{
+  background:white;padding:30px;border-radius:12px;
+  width:380px;box-shadow:0 10px 40px rgba(0,0,0,.2);
+}
+
+h1{text-align:center;color:#667eea;margin-bottom:5px}
+h2{text-align:center;color:#666;margin-bottom:25px}
+
+input,select{
+  width:100%;padding:10px;margin-bottom:10px;
+  border:1px solid #ddd;border-radius:6px;
+}
+
+button{
+  width:100%;padding:12px;margin-top:5px;
+  border:none;border-radius:6px;font-weight:bold;
+  cursor:pointer
+}
+
+.primary{background:#667eea;color:white}
+.secondary{background:#eee}
+.warning{background:#ff9800;color:white}
+
+#msg{margin-top:10px;text-align:center;font-weight:bold}
+.success{color:green}
+.error{color:red}
+
+hr{margin:20px 0}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>📦 PIMS ERP</h1>
+  <h2 id="formTitle">Login</h2>
+
+  <div id="formArea"></div>
+
+  <hr>
+
+  <button class="secondary" onclick="showLogin()">Login</button>
+  <button class="secondary" onclick="showRegister()">Create User</button>
+  <button class="warning" onclick="showForgot()">Forgot Password</button>
+
+  <div id="msg"></div>
+</div>
+
+<script src="app1.js"></script>
+</body>
+</html>

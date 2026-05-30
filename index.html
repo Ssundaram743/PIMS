@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIMS ERP - Product Inventory Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>📦 PIMS ERP Dashboard</h1>
+
+      <div id="auth-section" class="auth-status" style="display:none;">
+        <span id="authText"></span>
+        <button id="logoutBtn" class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+  <main class="container">
+    <!-- Navigation Menu -->
+    <div style="display:flex; gap:10px; margin-bottom:20px; border-bottom:2px solid #ddd; padding-bottom:10px; flex-wrap:wrap;">
+      <button onclick="showSection('warehouses')" class="nav-btn" style="background:#667eea; color:white; padding:10px 20px; border:none; border-radius:4px; cursor:pointer;">🏭 Warehouses</button>
+      <button onclick="showSection('products')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">📊 Products</button>
+      <button onclick="showSection('categories')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">🏷️ Categories</button>
+      <button onclick="showSection('cat-suppliers')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">🔗 Category Suppliers</button>
+      <button onclick="showSection('suppliers')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">🚚 Suppliers</button>
+      <button onclick="showSection('inventory')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">📈 Inventory</button>
+      <button onclick="showSection('inv-transactions')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">📋 Transactions</button>
+      <button onclick="showSection('purchase-orders')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">📦 PO</button>
+      <button onclick="showSection('po-items')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">🔗 PO Items</button>
+      <button onclick="showSection('transfer-orders')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">↔️ Transfers</button>
+      <button onclick="showSection('transfer-items')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">🔗 Transfer Items</button>
+      <button onclick="showSection('alerts')" class="nav-btn" style="padding:10px 20px; border:1px solid #ddd; border-radius:4px; background:white; cursor:pointer;">⚠️ Alerts</button>
+    </div>
+
+    <!-- Warehouses Section -->
+    <div id="section-warehouses" class="section" style="display:block;">
+      <div class="card">
+        <h2>🏭 Warehouses</h2>
+        <button onclick="loadWarehouses()" class="btn btn-secondary">Load Warehouses</button>
+        <button onclick="showAddWarehouseForm()" class="btn btn-primary">+ Add Warehouse</button>
+        <div id="warehouseForm"></div>
+        <table id="warehouseTable"></table>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div id="section-products" class="section" style="display:none;">
+      <div class="card">
+        <h2>📊 Products</h2>
+        <button onclick="loadProducts()" class="btn btn-secondary">Load Products</button>
+        <button onclick="showAddProductForm()" class="btn btn-primary">+ Add Product</button>
+        <div id="productForm"></div>
+        <table id="productTable"></table>
+      </div>
+    </div>
+
+    <!-- Inventory Section -->
+    <div id="section-inventory" class="section" style="display:none;">
+      <div class="card">
+        <h2>📈 Inventory</h2>
+        <button onclick="loadInventory()" class="btn btn-secondary">Load Inventory</button>
+        <button onclick="showAddInventoryForm()" class="btn btn-primary">+ Add Stock</button>
+        <button onclick="showDeleteInventoryForm()" class="btn btn-delete" style="background-color: #ef4444;">🗑️ Delete Stock</button>
+        <div id="inventoryForm"></div>
+        <ul id="inventory" class="data-list"></ul>
+      </div>
+    </div>
+
+    <!-- Alerts Section -->
+    <div id="section-alerts" class="section" style="display:none;">
+      <div class="card alert-card">
+        <h2>⚠️ Low Stock Alerts</h2>
+        
+        <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:250px;">
+            <label style="display:block; margin-bottom:5px; font-weight:600;">Filter by Warehouse:</label>
+            <select id="warehouseFilter" onchange="loadAlerts()" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px; font-size:14px;">
+              <option value="">-- All Warehouses --</option>
+            </select>
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <button onclick="loadAlerts()" class="btn btn-warning" style="width:100%; margin-top:25px;">Load Alerts</button>
+          </div>
+        </div>
+        
+        <ul id="alerts" class="data-list"></ul>
+      </div>
+    </div>
+
+    <!-- Product Categories Section -->
+    <div id="section-categories" class="section" style="display:none;">
+      <div class="card">
+        <h2>🏷️ Product Categories</h2>
+        <button onclick="loadCategories()" class="btn btn-secondary">Load Categories</button>
+        <button onclick="showAddCategoryForm()" class="btn btn-primary">+ Add Category</button>
+        <div id="categoryForm"></div>
+        <table id="categoryTable"></table>
+      </div>
+    </div>
+
+    <!-- Suppliers Section -->
+    <div id="section-suppliers" class="section" style="display:none;">
+      <div class="card">
+        <h2>🚚 Suppliers</h2>
+        <button onclick="loadSuppliers()" class="btn btn-secondary">Load Suppliers</button>
+        <button onclick="showAddSupplierForm()" class="btn btn-primary">+ Add Supplier</button>
+        <div id="supplierForm"></div>
+        <table id="supplierTable"></table>
+      </div>
+    </div>
+
+    <!-- Category Suppliers Section -->
+    <div id="section-cat-suppliers" class="section" style="display:none;">
+      <div class="card">
+        <h2>🔗 Manage Category-Supplier Links</h2>
+        <div style="margin-bottom:20px; display:grid; grid-template-columns:1fr 1fr auto; gap:10px;">
+          <div>
+            <label>Select Category:</label>
+            <div style="position:relative;">
+              <input type="text" id="catSearchInput" placeholder="Search categories..." style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;" onkeyup="filterCategoryDropdown()">
+              <div id="catDropdownList" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ddd; border-radius:4px; max-height:200px; overflow-y:auto; z-index:1000; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+              </div>
+            </div>
+            <input type="hidden" id="catSuppCategorySelect">
+          </div>
+          <div>
+            <label>Select Supplier:</label>
+            <div style="position:relative;">
+              <input type="text" id="supSearchInput" placeholder="Search suppliers..." style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;" onkeyup="filterSupplierDropdown()">
+              <div id="supDropdownList" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ddd; border-radius:4px; max-height:200px; overflow-y:auto; z-index:1000; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+              </div>
+            </div>
+            <input type="hidden" id="catSuppSupplierSelect">
+          </div>
+          <button onclick="linkSupplierToCategory()" class="btn btn-success" style="align-self:flex-end; margin-top:10px;">+ Link Supplier</button>
+        </div>
+        <h3 id="catSuppHeader">Suppliers for Category</h3>
+        <table id="catSuppTable" style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="background:#f0f0f0;">
+              <th style="padding:10px; text-align:left;">Supplier Name</th>
+              <th style="padding:10px; text-align:left;">Email</th>
+              <th style="padding:10px; text-align:left;">Phone</th>
+              <th style="padding:10px; text-align:center;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="catSuppBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Inventory Transactions Section -->
+    <div id="section-inv-transactions" class="section" style="display:none;">
+      <div class="card">
+        <h2>📋 Inventory Transactions</h2>
+        <button onclick="loadInventoryTransactions()" class="btn btn-secondary">Load Transactions</button>
+        <table id="transactionTable"></table>
+      </div>
+    </div>
+
+    <!-- Purchase Orders Section -->
+    <div id="section-purchase-orders" class="section" style="display:none;">
+      <div class="card">
+        <h2>📦 Purchase Orders</h2>
+        <button onclick="loadPurchaseOrders()" class="btn btn-secondary">Load PO</button>
+        <button onclick="showAddPOForm()" class="btn btn-primary">+ Add PO</button>
+        <div id="poForm"></div>
+        <table id="poTable"></table>
+      </div>
+    </div>
+
+    <!-- PO Line Items Section -->
+    <div id="section-po-items" class="section" style="display:none;">
+      <div class="card">
+        <h2>🔗 PO Line Items</h2>
+        <button onclick="loadPOLineItems()" class="btn btn-secondary">Load PO Items</button>
+        <button onclick="showAddPOItemForm()" class="btn btn-primary">+ Add PO Item</button>
+        <div id="poItemForm"></div>
+        <table id="poItemTable"></table>
+      </div>
+    </div>
+
+    <!-- Transfer Orders Section -->
+    <div id="section-transfer-orders" class="section" style="display:none;">
+      <div class="card">
+        <h2>↔️ Transfer Orders</h2>
+        <button onclick="loadTransferOrders()" class="btn btn-secondary">Load Transfers</button>
+        <button onclick="showAddTransferForm()" class="btn btn-primary">+ Add Transfer</button>
+        <div id="transferForm"></div>
+        <table id="transferTable"></table>
+      </div>
+    </div>
+
+    <!-- Transfer Line Items Section -->
+    <div id="section-transfer-items" class="section" style="display:none;">
+      <div class="card">
+        <h2>🔗 Transfer Line Items</h2>
+        <button onclick="loadTransferLineItems()" class="btn btn-secondary">Load Transfer Items</button>
+        <button onclick="showAddTransferItemForm()" class="btn btn-primary">+ Add Transfer Item</button>
+        <div id="transferItemForm"></div>
+        <table id="transferItemTable"></table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 PIMS ERP System. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
